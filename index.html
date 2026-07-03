@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="You are cordially invited to celebrate the wedding of Raghad & Mohamed — a luxury digital invitation experience.">
+    <meta name="theme-color" content="#F9B6C8">
+    <title>Raghad ♥ Mohamed — Wedding Invitation</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Great+Vibes&family=Montserrat:wght@200;300;400;500;600&family=Cinzel:wght@400;500;600;700;800;900&family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         GLOBAL EFFECTS LAYERS (always visible)
+         ══════════════════════════════════════════════════════════════ -->
+    
+    <!-- Canvas for golden particles, sparkles, and hearts -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- DOM layer for floating flowers and petals -->
+    <div id="flower-layer" aria-hidden="true"></div>
+
+    <!-- Mouse-follow glow light -->
+    <div id="mouse-glow" aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         ENTRY PAGE — Luxury Envelope
+         ══════════════════════════════════════════════════════════════ -->
+    <section id="envelope-page" class="fullscreen active" aria-label="Wedding Invitation Envelope">
+        <div class="envelope-scene">
+            <!-- Background decorative roses -->
+            <div class="envelope-bg-roses" aria-hidden="true">
+                <svg class="rose-deco rose-deco-tl" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--rose-gold)" stroke-width="0.5" opacity="0.3"/><path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="var(--primary-pink)" opacity="0.15"/><path d="M20 100 Q60 80 100 100 Q60 120 20 100Z" fill="var(--primary-pink)" opacity="0.12"/><path d="M180 100 Q140 80 100 100 Q140 120 180 100Z" fill="var(--primary-pink)" opacity="0.12"/><path d="M100 180 Q120 140 100 100 Q80 140 100 180Z" fill="var(--primary-pink)" opacity="0.15"/></svg>
+                <svg class="rose-deco rose-deco-tr" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--rose-gold)" stroke-width="0.5" opacity="0.3"/><path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="var(--primary-pink)" opacity="0.15"/><path d="M20 100 Q60 80 100 100 Q60 120 20 100Z" fill="var(--primary-pink)" opacity="0.12"/></svg>
+                <svg class="rose-deco rose-deco-bl" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--rose-gold)" stroke-width="0.5" opacity="0.3"/><path d="M180 100 Q140 80 100 100 Q140 120 180 100Z" fill="var(--primary-pink)" opacity="0.12"/><path d="M100 180 Q120 140 100 100 Q80 140 100 180Z" fill="var(--primary-pink)" opacity="0.15"/></svg>
+                <svg class="rose-deco rose-deco-br" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="var(--rose-gold)" stroke-width="0.5" opacity="0.3"/><path d="M100 20 Q120 60 100 100 Q80 60 100 20Z" fill="var(--primary-pink)" opacity="0.15"/></svg>
+            </div>
+
+            <!-- The Envelope -->
+            <div class="envelope-container" id="envelope-container">
+                <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Click to open the wedding invitation">
+                    <!-- Envelope flap (top triangle) -->
+                    <div class="envelope-flap">
+                        <div class="envelope-flap-inner"></div>
+                    </div>
+                    <!-- Envelope body -->
+                    <div class="envelope-body">
+                        <!-- Embossed floral pattern -->
+                        <div class="envelope-emboss" aria-hidden="true">
+                            <svg viewBox="0 0 400 100" class="emboss-svg">
+                                <path d="M0,50 Q50,0 100,50 T200,50 T300,50 T400,50" fill="none" stroke="var(--soft-gold)" stroke-width="1" opacity="0.4"/>
+                                <path d="M0,60 Q50,10 100,60 T200,60 T300,60 T400,60" fill="none" stroke="var(--soft-gold)" stroke-width="0.5" opacity="0.25"/>
+                                <!-- Tiny floral circles -->
+                                <circle cx="50" cy="30" r="4" fill="var(--soft-gold)" opacity="0.2"/>
+                                <circle cx="150" cy="35" r="3" fill="var(--soft-gold)" opacity="0.15"/>
+                                <circle cx="250" cy="30" r="4" fill="var(--soft-gold)" opacity="0.2"/>
+                                <circle cx="350" cy="35" r="3" fill="var(--soft-gold)" opacity="0.15"/>
+                            </svg>
+                        </div>
+                        <!-- Golden ribbon -->
+                        <div class="envelope-ribbon" id="envelope-ribbon">
+                            <div class="ribbon-bow"></div>
+                            <div class="ribbon-tail ribbon-tail-left"></div>
+                            <div class="ribbon-tail ribbon-tail-right"></div>
+                        </div>
+                    </div>
+                    <!-- Wax seal -->
+                    <div class="wax-seal" id="wax-seal">
+                        <div class="wax-seal-inner">
+                            <span class="seal-monogram">R&M</span>
+                        </div>
+                        <div class="seal-shine"></div>
+                    </div>
+                    <!-- Invitation paper (hidden inside) -->
+                    <div class="envelope-paper" id="envelope-paper">
+                        <p class="paper-text">You are invited...</p>
+                    </div>
+                </div>
+                <!-- "Tap to open" hint -->
+                <p class="envelope-hint" id="envelope-hint">
+                    <span class="hint-icon">✦</span> Tap to open <span class="hint-icon">✦</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════════════
+         MAIN INVITATION (hidden until envelope opens)
+         ══════════════════════════════════════════════════════════════ -->
+    <main id="invitation-main" class="invitation-hidden">
+
+        <!-- PAGE 1 — Names & Welcome -->
+        <section id="page-1" class="page" aria-label="Welcome">
+            <div class="page-inner">
+                <!-- Decorative top ornament -->
+                <div class="ornament ornament-top" aria-hidden="true">
+                    <svg viewBox="0 0 300 60" class="ornament-svg">
+                        <path d="M150,5 Q120,30 90,15 Q60,0 30,20 Q15,28 0,25" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <path d="M150,5 Q180,30 210,15 Q240,0 270,20 Q285,28 300,25" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <circle cx="150" cy="5" r="3" fill="var(--soft-gold)" opacity="0.8"/>
+                        <circle cx="90" cy="15" r="2" fill="var(--rose-gold)" opacity="0.5"/>
+                        <circle cx="210" cy="15" r="2" fill="var(--rose-gold)" opacity="0.5"/>
+                    </svg>
+                </div>
+
+                <p class="subtitle reveal-text" data-delay="200">Together with their families</p>
+
+                <div class="names-block">
+                    <h1 class="bride-name reveal-text" data-delay="600">
+                        <span class="name-letter" style="--i:0">R</span><span class="name-letter" style="--i:1">A</span><span class="name-letter" style="--i:2">G</span><span class="name-letter" style="--i:3">H</span><span class="name-letter" style="--i:4">A</span><span class="name-letter" style="--i:5">D</span>
+                    </h1>
+
+                    <div class="heart-divider reveal-text" data-delay="1000" aria-hidden="true">
+                        <svg viewBox="0 0 60 55" class="heart-svg">
+                            <path d="M30 50 C30 50 5 32 5 18 C5 8 13 2 22 2 C26 2 30 6 30 6 C30 6 34 2 38 2 C47 2 55 8 55 18 C55 32 30 50 30 50Z" fill="var(--primary-pink)" class="heart-path"/>
+                        </svg>
+                        <span class="amp-symbol">&</span>
+                    </div>
+
+                    <h1 class="groom-name reveal-text" data-delay="1400">
+                        <span class="name-letter" style="--i:0">M</span><span class="name-letter" style="--i:1">O</span><span class="name-letter" style="--i:2">H</span><span class="name-letter" style="--i:3">A</span><span class="name-letter" style="--i:4">M</span><span class="name-letter" style="--i:5">E</span><span class="name-letter" style="--i:6">D</span>
+                    </h1>
+                </div>
+
+                <!-- Luxury divider -->
+                <div class="luxury-divider reveal-text" data-delay="1800" aria-hidden="true">
+                    <span class="divider-line"></span>
+                    <span class="divider-diamond">◆</span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <p class="invitation-verse reveal-text" data-delay="2000">
+                    We happily invite you to celebrate<br>
+                    the most beautiful day of our lives
+                </p>
+
+                <p class="invitation-script reveal-text" data-delay="2400">
+                    With love, joy, and blessings
+                </p>
+
+                <!-- Bottom ornament -->
+                <div class="ornament ornament-bottom" aria-hidden="true">
+                    <svg viewBox="0 0 300 60" class="ornament-svg">
+                        <path d="M150,55 Q120,30 90,45 Q60,60 30,40 Q15,32 0,35" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <path d="M150,55 Q180,30 210,45 Q240,60 270,40 Q285,32 300,35" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <circle cx="150" cy="55" r="3" fill="var(--soft-gold)" opacity="0.8"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2 — Wedding Date & Countdown -->
+        <section id="page-2" class="page" aria-label="Wedding Date">
+            <div class="page-inner">
+                <div class="ornament ornament-top" aria-hidden="true">
+                    <svg viewBox="0 0 300 60" class="ornament-svg">
+                        <path d="M150,5 Q120,30 90,15 Q60,0 30,20 Q15,28 0,25" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <path d="M150,5 Q180,30 210,15 Q240,0 270,20 Q285,28 300,25" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <circle cx="150" cy="5" r="3" fill="var(--soft-gold)" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <p class="section-label reveal-text">Save the Date</p>
+
+                <div class="date-display reveal-text" data-delay="400">
+                    <span class="date-num">5</span>
+                    <span class="date-sep">/</span>
+                    <span class="date-num">8</span>
+                    <span class="date-sep">/</span>
+                    <span class="date-num date-year">2026</span>
+                </div>
+
+                <div class="luxury-divider reveal-text" data-delay="600" aria-hidden="true">
+                    <span class="divider-line"></span>
+                    <span class="divider-diamond">◆</span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <!-- Countdown Timer -->
+                <div class="countdown-container reveal-text" data-delay="800">
+                    <div class="countdown-unit">
+                        <div class="flip-card" data-unit="months">
+                            <div class="flip-card-inner">
+                                <span class="flip-num">00</span>
+                            </div>
+                        </div>
+                        <span class="countdown-label">Months</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <div class="flip-card" data-unit="weeks">
+                            <div class="flip-card-inner">
+                                <span class="flip-num">00</span>
+                            </div>
+                        </div>
+                        <span class="countdown-label">Weeks</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <div class="flip-card" data-unit="days">
+                            <div class="flip-card-inner">
+                                <span class="flip-num">00</span>
+                            </div>
+                        </div>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <div class="flip-card" data-unit="hours">
+                            <div class="flip-card-inner">
+                                <span class="flip-num">00</span>
+                            </div>
+                        </div>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <div class="flip-card" data-unit="minutes">
+                            <div class="flip-card-inner">
+                                <span class="flip-num">00</span>
+                            </div>
+                        </div>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-sep">:</div>
+                    <div class="countdown-unit">
+                        <div class="flip-card" data-unit="seconds">
+                            <div class="flip-card-inner">
+                                <span class="flip-num">00</span>
+                            </div>
+                        </div>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+
+                <p class="countdown-message reveal-text" data-delay="1200">Every second brings us closer to forever</p>
+            </div>
+        </section>
+
+        <!-- PAGE 3 — Venue -->
+        <section id="page-3" class="page" aria-label="Venue Details">
+            <div class="page-inner">
+                <div class="ornament ornament-top" aria-hidden="true">
+                    <svg viewBox="0 0 300 60" class="ornament-svg">
+                        <path d="M150,5 Q120,30 90,15 Q60,0 30,20" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <path d="M150,5 Q180,30 210,15 Q240,0 270,20" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <circle cx="150" cy="5" r="3" fill="var(--soft-gold)" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <p class="section-label reveal-text">The Venue</p>
+
+                <h2 class="venue-title reveal-text" data-delay="300">MARRIOTT HALL</h2>
+
+                <div class="venue-card reveal-text" data-delay="600" id="venue-card">
+                    <div class="venue-card-glow" aria-hidden="true"></div>
+                    <div class="venue-image-wrapper">
+                        <img src="assets/hall.jpg" alt="Marriott Hall — Wedding Venue" class="venue-image" loading="lazy">
+                        <div class="venue-image-overlay"></div>
+                    </div>
+                    <div class="venue-info">
+                        <div class="venue-detail">
+                            <svg class="venue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Marriott Hotel — Grand Ballroom</span>
+                        </div>
+                        <div class="venue-detail">
+                            <svg class="venue-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <span>August 5, 2026 — 7:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="https://maps.app.goo.gl/NehApWCga46HnyuU8?g_st=ic" target="_blank" rel="noopener noreferrer" class="maps-btn reveal-text" data-delay="900" id="maps-btn">
+                    <svg class="maps-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                    </svg>
+                    <span>Open in Google Maps</span>
+                    <div class="btn-shimmer" aria-hidden="true"></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- PAGE 4 — Bride & Groom -->
+        <section id="page-4" class="page" aria-label="Bride and Groom">
+            <div class="page-inner">
+                <div class="ornament ornament-top" aria-hidden="true">
+                    <svg viewBox="0 0 300 60" class="ornament-svg">
+                        <path d="M150,5 Q120,30 90,15 Q60,0 30,20" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <path d="M150,5 Q180,30 210,15 Q240,0 270,20" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <circle cx="150" cy="5" r="3" fill="var(--soft-gold)" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <p class="section-label reveal-text">The Couple</p>
+
+                <div class="couple-showcase">
+                    <!-- Bride -->
+                    <div class="person-card reveal-text" data-delay="300">
+                        <div class="person-frame" id="bride-frame">
+                            <div class="frame-ring frame-ring-outer" aria-hidden="true"></div>
+                            <div class="frame-ring frame-ring-inner" aria-hidden="true"></div>
+                            <div class="person-image-wrap">
+                                <img src="assets/bride.jpeg" alt="Raghad — The Bride" class="person-image" loading="lazy">
+                            </div>
+                            <div class="frame-sparkles" aria-hidden="true"></div>
+                        </div>
+                        <h3 class="person-name">Raghad</h3>
+                        <p class="person-role">The Bride</p>
+                    </div>
+
+                    <!-- Heart connector -->
+                    <div class="couple-heart reveal-text" data-delay="600" aria-hidden="true">
+                        <svg viewBox="0 0 80 75" class="couple-heart-svg">
+                            <path d="M40 70 C40 70 5 45 5 25 C5 12 15 4 27 4 C32 4 40 10 40 10 C40 10 48 4 53 4 C65 4 75 12 75 25 C75 45 40 70 40 70Z" fill="var(--primary-pink)" class="couple-heart-path"/>
+                        </svg>
+                    </div>
+
+                    <!-- Groom -->
+                    <div class="person-card reveal-text" data-delay="900">
+                        <div class="person-frame" id="groom-frame">
+                            <div class="frame-ring frame-ring-outer" aria-hidden="true"></div>
+                            <div class="frame-ring frame-ring-inner" aria-hidden="true"></div>
+                            <div class="person-image-wrap">
+                                <img src="assets/groom.jpeg" alt="Mohamed — The Groom" class="person-image" loading="lazy">
+                            </div>
+                            <div class="frame-sparkles" aria-hidden="true"></div>
+                        </div>
+                        <h3 class="person-name">Mohamed</h3>
+                        <p class="person-role">The Groom</p>
+                    </div>
+                </div>
+
+                <div class="quotes-carousel reveal-text" data-delay="1200">
+                    <blockquote class="love-quote active" data-quote="0">
+                        <p>"In all the world, there is no heart for me like yours."</p>
+                        <cite>— Maya Angelou</cite>
+                    </blockquote>
+                    <blockquote class="love-quote" data-quote="1">
+                        <p>"Whatever our souls are made of, his and mine are the same."</p>
+                        <cite>— Emily Brontë</cite>
+                    </blockquote>
+                    <blockquote class="love-quote" data-quote="2">
+                        <p>"I have found the one whom my soul loves."</p>
+                        <cite>— Song of Solomon 3:4</cite>
+                    </blockquote>
+                    <blockquote class="love-quote" data-quote="3">
+                        <p>"Two souls with but a single thought, two hearts that beat as one."</p>
+                        <cite>— Friedrich Halm</cite>
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5 — Ending Scene -->
+        <section id="page-5" class="page page-finale" aria-label="Thank You">
+            <div class="page-inner">
+                <div class="finale-glow" aria-hidden="true"></div>
+
+                <div class="ornament ornament-top" aria-hidden="true">
+                    <svg viewBox="0 0 300 60" class="ornament-svg">
+                        <path d="M150,5 Q120,30 90,15 Q60,0 30,20" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <path d="M150,5 Q180,30 210,15 Q240,0 270,20" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <circle cx="150" cy="5" r="3" fill="var(--soft-gold)" opacity="0.8"/>
+                    </svg>
+                </div>
+
+                <p class="section-label reveal-text">With All Our Love</p>
+
+                <h2 class="finale-title reveal-text" data-delay="400">Thank You</h2>
+
+                <div class="luxury-divider reveal-text" data-delay="600" aria-hidden="true">
+                    <span class="divider-line"></span>
+                    <span class="divider-diamond">◆</span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <p class="finale-message reveal-text" data-delay="800">
+                    We can't wait to celebrate<br>
+                    this unforgettable day with you
+                </p>
+
+                <p class="finale-script reveal-text" data-delay="1200">
+                    Your presence is the greatest gift
+                </p>
+
+                <div class="finale-monogram reveal-text" data-delay="1600" aria-hidden="true">
+                    <span class="monogram-letter">R</span>
+                    <svg viewBox="0 0 60 55" class="monogram-heart">
+                        <path d="M30 50 C30 50 5 32 5 18 C5 8 13 2 22 2 C26 2 30 6 30 6 C30 6 34 2 38 2 C47 2 55 8 55 18 C55 32 30 50 30 50Z" fill="var(--primary-pink)"/>
+                    </svg>
+                    <span class="monogram-letter">M</span>
+                </div>
+
+                <p class="finale-date reveal-text" data-delay="2000">05 · 08 · 2026</p>
+
+                <div class="ornament ornament-bottom" aria-hidden="true">
+                    <svg viewBox="0 0 300 60" class="ornament-svg">
+                        <path d="M150,55 Q120,30 90,45 Q60,60 30,40" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <path d="M150,55 Q180,30 210,45 Q240,60 270,40" fill="none" stroke="var(--soft-gold)" stroke-width="1.2" opacity="0.6"/>
+                        <circle cx="150" cy="55" r="3" fill="var(--soft-gold)" opacity="0.8"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
